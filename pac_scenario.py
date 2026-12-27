@@ -60,7 +60,7 @@ def make_market(kind: str, n: int, m: int, mode: str, scale: float, seed: int) -
 
 
 def hand_market() -> Market:
-    """Handbeispiel mit drei Zweitpreis-Gleichgewichten: v = ((3, 2, 6), (4, 6, 1)), B = (1, 5)."""
+    """Handbeispiel mit drei Zweitpreis-Gleichgewichten: v = ((3, 1, 6), (6, 4, 1)), B = (0,5; 3,5) (`C.HAND_C`)."""
     v, b = C.HAND_C
     return Market(np.array(v, dtype=float), np.array(b, dtype=float))
 

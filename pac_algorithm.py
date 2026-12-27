@@ -191,7 +191,7 @@ class DegenerateMarket(ValueError):
 
 def sppe_two(v: np.ndarray, budgets: np.ndarray, tol: float = 1e-9) -> list[tuple[float, float, float, float]]:
     """Alle Zweitpreis-Pacing-Gleichgewichte (alpha1, alpha2, Ausgabe 1, Ausgabe 2) für zwei Kunden durch Aufzählung der Fälle: (1,1); (a < 1, 1) bei einem Gleichstandsverhältnis a = v2j/v1j;
-    (1, b < 1); beide < 1 mit einem Gleichstandsposten (zwei lineare Gleichungen) oder ohne Gleichstand (jeder Faktor aus dem eigenen Budget: b = B1 / W1, a = B2 / W2 für eine Gewinnaufteilung nach dem Verhältnis v1j / v2j).
+    (1, b < 1); beide < 1 mit einem Gleichstandsposten (zwei lineare Gleichungen) oder ohne Gleichstand (jeder Faktor aus dem Budget des anderen Kunden: b = alpha2 = B1 / W1, a = alpha1 = B2 / W2, für eine Gewinnaufteilung nach dem Verhältnis v1j / v2j).
     Ausgaben an Gleichstandsposten sind frei aufteilbar; die Gleichgewichte sind nach (alpha1, alpha2) verschieden. Entartete Märkte (ein Budget gleich einer Summe von Geboten, Kontinuum) lösen DegenerateMarket aus."""
     v1, v2 = v[0], v[1]
     B1, B2 = float(budgets[0]), float(budgets[1])

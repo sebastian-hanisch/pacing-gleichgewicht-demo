@@ -116,7 +116,7 @@ def verdict_census(rows: list[dict], int_multi: int, int_total: int) -> tuple[st
 def verdict_monotone(drops: int, pairs: int) -> tuple[str, str]:
     """Einnahme im Budget (Erstpreis): in wie vielen Paaren sinkt sie, wenn ein Kunde mehr Budget bekommt?"""
     if drops == 0:
-        return "success", f"In allen {pairs} Paaren steigt die Einnahme nicht, wenn ein Kunde 25 % mehr Budget bekommt (kein Rückgang)."
+        return "success", f"In allen {pairs} Paaren sinkt die Einnahme nicht, wenn ein Kunde 25 % mehr Budget bekommt (kein Rückgang)."
     return "warning", f"In {drops} von {pairs} Paaren sinkt die Einnahme, wenn ein Kunde 25 % mehr Budget bekommt."
 
 

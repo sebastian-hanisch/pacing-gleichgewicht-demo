@@ -83,6 +83,15 @@ def test_the_census_sentences():
         assert part in README, part
 
 
+def test_more_budget_can_lower_the_welfare_in_the_readme_mini_example():
+    v = np.array([[10.0], [2.0]])
+    lo, hi = A.solve(v, np.array([1.0, 0.5])), A.solve(v, np.array([1.0, 1.0]))
+    assert lo.ok and hi.ok
+    assert f"{A.welfare(v, lo):.2f}" == "7.33" and f"{A.welfare(v, hi):.2f}" == "6.00"
+    assert lo.p.sum() < hi.p.sum()                                    # die Einnahme steigt, die Wohlfahrt fällt
+    assert "fällt die Wohlfahrt von 7,33 auf 6,00" in README
+
+
 def test_the_degenerate_example_named_in_the_readme_is_a_continuum():
     v, b = np.array([[3.0, 2.0, 6.0], [4.0, 6.0, 1.0]]), np.array([1.0, 5.0])
     with pytest.raises(A.DegenerateMarket):

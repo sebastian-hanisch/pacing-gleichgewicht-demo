@@ -52,7 +52,8 @@ def test_census_and_monotone_verdicts():
     kind, text = ev.verdict_census(rows, 60, 1000)
     assert kind == "info" and "Stufe 0,1: 0 von 100" in text and "Stufe 0,3: 8 von 100" in text and "60 von 1000 (6,0 %)" in text
     kind, text = ev.verdict_monotone(0, 100)
-    assert kind == "success" and "In allen 100 Paaren" in text and "kein Rückgang" in text
+    assert kind == "success" and "In allen 100 Paaren sinkt die Einnahme nicht" in text and "kein Rückgang" in text
+    assert "steigt die Einnahme" not in text                          # „kein Rückgang“ heißt nicht „kein Anstieg“
     kind, text = ev.verdict_monotone(3, 100)
     assert kind == "warning" and "In 3 von 100 Paaren sinkt die Einnahme" in text
 

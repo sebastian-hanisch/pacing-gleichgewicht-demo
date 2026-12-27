@@ -197,7 +197,7 @@ kind_p, text_p = verdict_sppe([e["revenue"] for e in rep["equilibria"]], rep["fp
 getattr(st, kind_p)(text_p)
 if sppe_mode == "hand":
     st.caption("Im Handbeispiel (Werte (3, 1, 6) und (6, 4, 1), Budgets 0,5 und 3,5) bremst im ersten Zweitpreis-Gleichgewicht nur Kunde 1 (auf 1/6) und teilt sich Anfrage 3 mit Kunde 2 (Gleichstand beim Gebot 1); im zweiten bremsen beide (8/9 und 4/9) mit einem Gleichstand bei Anfrage 1; "
-               "im dritten bremsen beide (7/8 und 1/2) ganz **ohne** Gleichstand: Jeder Faktor folgt allein aus dem eigenen Budget. Der Erstpreis ist eindeutig: Kunde 1 bremst auf 1/12, Kunde 2 auf 0,35.")
+               "im dritten bremsen beide (7/8 und 1/2) ganz **ohne** Gleichstand: Jeder Faktor folgt aus dem Budget des **anderen** Kunden (α₂ = 0,5 / 1 aus dem Budget von Kunde 1, α₁ = 3,5 / 4 aus dem von Kunde 2). Der Erstpreis ist eindeutig: Kunde 1 bremst auf 1/12, Kunde 2 auf 0,35.")
 if st.button("📊 Mehrere Gleichgewichte über viele Märkte zählen", key="census_button", help=f"{C.CENSUS_MARKETS} Zufallsmärkte je Budgetstufe und {C.INT_CENSUS} Märkte mit ganzzahligen Werten, je 2 Kunden."):
     st.session_state["census_done"] = True
 if st.session_state.get("census_done"):
@@ -222,7 +222,7 @@ st.markdown(
 | **Budget als harte Grenze, bekannte Werte** | Weiche Budgets (Überziehen gegen Gebühr) sind ein anderes Modell; bei unbekannten Werten entstehen Bayes-Nash-Spiele. | – |
 | **Eine Anfrage je Auktion** | Mit mehreren Plätzen je Anfrage kommt GSP mit Budgets ins Spiel (Stück 2 allein rechnet keine Budgets). | Stück 2 (Positionsauktion) |
 | **Zweitpreis nur für zwei Kunden** | Mit mehr Kunden ist das Gleichgewicht laut Literatur schwer zu berechnen (PPAD); die Demo rechnet es dort nicht. | – |
-| **Keine Anreizanalyse** | Ob ein Kunde durch falsche Angaben seines Werts gewinnt, wird nicht gerechnet. | – |
+| **Keine Anreizanalyse** | Ob ein Kunde durch falsche Angaben seines Werts gewinnt, wird nicht gerechnet. Laut der Erstpreis-Arbeit (Tabelle 1) kann ein Kunde im Erstpreis-Gleichgewicht seinen Nutzen durch stärkeres Bremsen erhöhen: Sein Faktor ist dort keine beste Antwort, im Zweitpreis schon. | – |
 | **Synthetische Märkte** | Die Häufigkeiten gelten für diese Zufallsmärkte und Budgetstufen, nicht für echte Börsen. | – |
 """
 )
@@ -246,10 +246,11 @@ auf dem Träger (der Kunde bietet, was die Anfrage kostet) und $\alpha_i = 1$, w
 
 **Polieren.** Aus dem Träger einer genäherten Lösung ein lineares System in $(b, p, \alpha)$: $p_j = \alpha_i v_{ij}$ auf den Kanten, Spaltensummen $p_j$, Zeilensumme $B_i$ bei bindendem Budget, sonst $\alpha_i = 1$.
 
-**Zweitpreis, zwei Kunden.** Faktoren $(a, b)$; ohne Gleichstände ist die Ausgabe stückweise konstant, ein Gleichgewicht mit gebremstem Kunden braucht deshalb einen Gleichstandsposten ($a v_{1j} = b v_{2j}$). Die Fälle: $(1,1)$; $(a, 1)$ mit $a = v_{2j}/v_{1j}$; $(1, b)$ mit $b = v_{1j}/v_{2j}$;
-beide unter 1 mit $a/b = v_{2j}/v_{1j}$ und zwei linearen Gleichungen für das Niveau $b$ und den Anteil des Gleichstandspostens. Die Aufzählung ist endlich.
+**Zweitpreis, zwei Kunden.** Faktoren $(a, b)$. Ist nur **ein** Kunde gebremst, ändert sich seine Ausgabe ohne Gleichstand nur sprunghaft; außerhalb entarteter Märkte braucht sein Gleichgewicht deshalb einen Gleichstandsposten ($a v_{1j} = b v_{2j}$). Sind **beide** gebremst, geht es auch ohne: Dann ist $b = B_1 / W_1$ und $a = B_2 / W_2$
+($W_1$: Summe der Werte $v_{2j}$ der Anfragen, die Kunde 1 gewinnt, $W_2$ entsprechend), jeder Faktor folgt also aus dem Budget des anderen. Die Fälle: $(1,1)$; $(a, 1)$ mit $a = v_{2j}/v_{1j}$; $(1, b)$ mit $b = v_{1j}/v_{2j}$;
+beide unter 1 mit $a/b = v_{2j}/v_{1j}$ und zwei linearen Gleichungen für das Niveau $b$ und den Anteil des Gleichstandspostens; beide unter 1 ohne Gleichstand mit den Formeln oben. Die Aufzählung ist endlich.
 
-**Literatur** (nur Titel, Abstract und Sekundärquellen geprüft, keine Volltexte). Conitzer, Kroer, Panigrahi, Schrijvers, Stier-Moses, Sodomka, Wilkens: *Pacing Equilibrium in First Price Auction Markets.* Management Science 68(12), 2022, S. 8515–8535.
+**Literatur** (gelesen: Teile der arXiv-Fassung 1811.07166 der Erstpreis-Arbeit, darunter Tabelle 1; die Angaben zu den anderen Arbeiten beruhen auf Titel, Abstract und Sekundärquellen). Conitzer, Kroer, Panigrahi, Schrijvers, Stier-Moses, Sodomka, Wilkens: *Pacing Equilibrium in First Price Auction Markets.* Management Science 68(12), 2022, S. 8515–8535.
 Conitzer, Kroer, Sodomka, Stier-Moses: *Multiplicative Pacing Equilibria in Auction Markets.* Operations Research 70(2), 2022, S. 963–989.
 Chen, Kroer, Kumar: *The Complexity of Pacing for Second-Price Auctions.* Mathematics of Operations Research, 2024.
         """
